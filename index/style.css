@@ -59,3 +59,44 @@ img{
     will-change: transform;
 
 }
+
+
+.password-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.password-box input {
+    width: 100%;
+    padding: 12px 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+
+    color: var(--ink);
+    background: white;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.password-box input:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 5px #a3173a55;
+}
+
+.password-box input::placeholder {
+    color: #999;
+}
