@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap");
+
+:root {
+    --night: #1d0a14;
+    --wine: #5a1228;
+    --paper: #fbf1e1;
+    --ink: #3b1a20;
+    --berry: #a3173a;
+    --pine: #1f4d3a;
+    --gold: #c99a45;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    padding: 48px 16px;
+    font-family: "Dancing Script", cursive;
+    color: var(--ink);
+    background: radial-gradient(circle at 50% 20%, var(--wine), var(--night) 75%) fixed;
+}
+
+/* Falling snow and little hearts */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background-image:
+        radial-gradient(circle, #fff 2px, transparent 3px),
+        radial-gradient(circle, #ffffffaa 1.5px, transparent 2.5px);
+    background-size: 160px 200px, 110px 130px;
+    background-position: 0 0, 40px 60px;
+    animation: snow 14s linear infinite;
+    opacity: 0.6;
+}
+
+body::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300'%3E%3Ctext x='30' y='60' font-size='20' fill='%23ff8fa8'%3E%E2%99%A5%3C/text%3E%3Ctext x='180' y='210' font-size='14' fill='%23ff8fa8'%3E%E2%99%A5%3C/text%3E%3C/svg%3E");
+    animation: hearts 24s linear infinite;
+    opacity: 0.45;
+}
+
+@keyframes snow { to { background-position: 0 600px, 40px 450px; } }
+@keyframes hearts { to { background-position: 0 -600px; } }
+
+/* The letter */
+main {
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 56px clamp(24px, 7vw, 64px);
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    outline: 8px solid var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 24px 60px #0009;
+}
+
+/* Holly berries at the top */
+main::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 90px;
+    height: 36px;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(circle at 37px 18px, var(--berry) 8px, transparent 9px),
+        radial-gradient(circle at 53px 18px, var(--berry) 8px, transparent 9px),
+        radial-gradient(circle at 45px 26px, #c22a4b 8px, transparent 9px),
+        radial-gradient(ellipse 22px 10px at 22px 16px, var(--pine) 95%, transparent),
+        radial-gradient(ellipse 22px 10px at 68px 16px, var(--pine) 95%, transparent);
+}
+
+strong {
+    display: block;
+    margin-bottom: 24px;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    color: var(--berry);
+}
+
+p {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+blockquote {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--berry);
+}
+
+/* Writing effect (used by letter.js) */
+.letter-char { visibility: hidden; }
+.letter-char.written { visibility: visible; }
+.letter-word { display: inline-block; }
+
+.quill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    pointer-events: none;
+    transition: transform 0.08s linear, opacity 0.6s;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 50C18 26 36 8 62 2C60 26 44 42 20 46Z' fill='%23a3173a'/%3E%3Cpath d='M2 62L14 46C28 32 44 18 58 6' stroke='%23c99a45' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.quill.done { opacity: 0; }
+
+.next-button {
+    text-align: right;
+    margin-top: 16px;
+    transition: opacity 1s;
+}
+
+.next-button.waiting { opacity: 0; visibility: hidden; }
+
+#next-button {
+    padding: 10px 28px;
+    font: 700 1.3rem "Dancing Script", cursive;
+    color: var(--paper);
+    background: var(--pine);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+#next-button:hover { background: var(--berry); }
+#next-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after { animation: none; }
+}

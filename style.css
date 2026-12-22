@@ -1,0 +1,61 @@
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+img{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+.big-question{
+    font-family: 'Lilita One', sans-serif;
+    font-size: 80px;
+    margin-top: 5px;
+}
+
+.button-container{
+    display:flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;
+}
+#yes-button, #no-button {
+    width: 180px;
+    height: 80px;
+    font-size: 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'fredoka', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+#no-button {
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+
+}
+
+#yes-button{
+    color:aliceblue;
+    background-color: #FF4040;
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+
+}

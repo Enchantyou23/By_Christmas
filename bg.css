@@ -1,0 +1,138 @@
+/* ===== Romantic Christmas background =====
+   Load this AFTER style.css so it can override the page background. */
+
+:root {
+  --blush: #fff1f4;
+  --rose: #ffd3de;
+  --rose-deep: #f7a3b8;
+  --cranberry: #8f1d3c;
+  --pine: #2f5d50;
+  --snow: #ffffff;
+}
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(40% 30% at 12% 20%, rgba(255, 190, 210, 0.55) 0%, rgba(255, 190, 210, 0) 70%),
+    radial-gradient(40% 30% at 88% 28%, rgba(255, 190, 210, 0.5) 0%, rgba(255, 190, 210, 0) 70%),
+    linear-gradient(180deg, var(--blush) 0%, var(--rose) 70%, var(--rose-deep) 100%);
+  background-attachment: fixed;
+}
+
+main { position: relative; z-index: 3; }
+
+.big-question {
+  color: var(--cranberry);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9), 0 8px 22px rgba(143, 29, 60, 0.18);
+}
+
+/* Soft glow behind the cat */
+.cat-photo { position: relative; }
+.cat-photo::before {
+  content: "";
+  position: absolute;
+  inset: -18% -30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+}
+
+/* ---------- Canvas (snow + hearts) ---------- */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Snowy hills at the bottom ---------- */
+.snow-ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16vh;
+  min-height: 90px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 100% at 18% 100%, var(--snow) 60%, transparent 61%),
+    radial-gradient(70% 120% at 62% 108%, #fff6f8 60%, transparent 61%),
+    radial-gradient(50% 90% at 98% 100%, var(--snow) 60%, transparent 61%);
+  filter: drop-shadow(0 -6px 14px rgba(143, 29, 60, 0.12));
+}
+
+/* ---------- String lights ---------- */
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  padding-top: 6px;
+}
+
+/* the sagging wire */
+.lights::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: -2%;
+  width: 104%;
+  height: 40px;
+  border-bottom: 2px solid #7c5a4a;
+  border-radius: 50%;
+}
+
+.bulb {
+  --c: #ff4d6d;
+  position: relative;
+  width: 12px;
+  height: 18px;
+  margin-top: 10px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 10px 3px var(--c), 0 0 26px 8px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.bulb::before {            /* the little cap */
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #7c5a4a;
+  border-radius: 2px;
+}
+.bulb:nth-child(4n+1) { --c: #ff4d6d; }
+.bulb:nth-child(4n+2) { --c: #ffd166; animation-delay: -0.6s; }
+.bulb:nth-child(4n+3) { --c: #6fcf97; animation-delay: -1.2s; }
+.bulb:nth-child(4n+4) { --c: #ff9ec0; animation-delay: -1.9s; }
+/* follow the curve of the wire */
+.bulb:nth-child(odd)  { margin-top: 14px; }
+.bulb:nth-child(3n)   { margin-top: 8px; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.92); }
+}
+
+@media (max-width: 600px) {
+  .bulb { width: 10px; height: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}
