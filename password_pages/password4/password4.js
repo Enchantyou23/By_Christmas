@@ -2,7 +2,7 @@
 const passwordInput = document.getElementById("password-input");
 const passwordButton = document.getElementById("password-button");
 
-const correctPasswords = ["3", "three", "3 times", "Three", "Three times"];
+const correctPasswords = ["Physics report", "physics report", "Physics Report", "Physics Report!", "physics report!", "Physics Report", "physics Report", "Physics Report!", "physics Report!", "my physics report", "My physics report", "My Physics Report", "my Physics Report", "My Physics Report!", "my Physics Report!", "My physics report!", "my physics report!"];
 
 function showMessage(title, text) {
     const overlay = document.createElement("div");
@@ -57,7 +57,7 @@ passwordButton.addEventListener("click", function() {
         showMessage("Good job! Next trial...");
 
         setTimeout(() => {
-            window.location.href = "../password2/password2.html";
+            window.location.href = "../password5/password5.html";
         }, 2500);
 
     } else {

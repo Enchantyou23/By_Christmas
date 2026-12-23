@@ -2,7 +2,7 @@
 const passwordInput = document.getElementById("password-input");
 const passwordButton = document.getElementById("password-button");
 
-const correctPasswords = ["3", "three", "3 times", "Three", "Three times"];
+const correctPasswords = ["10", "ten", "Ten", "TEN", "10 times", "ten times", "Ten times", "TEN TIMES", "10 TIMES"];
 
 function showMessage(title, text) {
     const overlay = document.createElement("div");
@@ -56,12 +56,31 @@ passwordButton.addEventListener("click", function() {
     if (correctPasswords.includes(enteredPassword)) {
         showMessage("Good job! Next trial...");
 
-        setTimeout(() => {
-            window.location.href = "../password2/password2.html";
-        }, 2500);
+    passwordButton.disabled = true;        // no double clicks
+    setTimeout(openEnvelope, 2500);        // after "Good job!"
 
     } else {
         showMessage("You know me better than that!!! >:((");
         passwordInput.value = "";
     }
 });
+
+function openEnvelope() {
+    const scene = document.createElement("div");
+    scene.className = "env-scene";
+    scene.innerHTML = `
+        <div class="envelope">
+            <div class="env-paper">To my cute little penguin...</div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+        </div>`;
+    document.body.append(scene);
+
+    const step = (name, ms) => setTimeout(() => scene.classList.add(name), ms);
+    step("show", 50);     // fade in
+    step("open", 1700);   // flap opens
+    step("rise", 2600);   // letter slides up
+    step("grow", 4200);   // letter zooms
+
+    setTimeout(() => window.location.href = "../../letter/letter.html", 5100);
+};
